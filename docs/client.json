@@ -1,10 +1,7 @@
 {
   "client_id": "https://dtorannpu.github.io/fastapi-mcp/client.json",
   "client_name": "My App",
-  "redirect_uris": [
-    "http://localhost:6274/callback",
-    "https://oauth.pstmn.io/v1/callback"
-  ],
+  "redirect_uris": ["http://localhost:6274/callback"],
   "token_endpoint_auth_method": "none",
   "grant_types": ["authorization_code"],
   "response_types": ["code"]
