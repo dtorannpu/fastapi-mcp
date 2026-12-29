@@ -22,3 +22,6 @@ build-backend = "uv_build"
 type = [
     "mypy>=2.5.0",
 ]
+
+[tool.fastapi]
+entrypoint = "fastapi_mcp.app:app"
