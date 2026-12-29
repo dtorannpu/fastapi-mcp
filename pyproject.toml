@@ -6,9 +6,9 @@ readme = "README.md"
 authors = [
     { name = "dtorannpu", email = "dtorannpu@gmail.com" }
 ]
-requires-python = ">=3.14"
+requires-python = ">=3.15"
 dependencies = [
-    "fastapi[standard]>=0.170.1",
+    "fastapi[standard,mcp]>=0.170.1",
 ]
 
 [project.scripts]
