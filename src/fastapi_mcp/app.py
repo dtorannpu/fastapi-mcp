@@ -1,10 +1,19 @@
+import os
 from itertools import count
 
 from fastapi import FastAPI, HTTPException, status
+from fastmcp.server.auth.providers.keycloak import KeycloakAuthProvider
 from pydantic import BaseModel, Field
 
+auth = KeycloakAuthProvider(
+    realm_url=os.getenv("KEYCLOAK_REALM_URL", "http://localhost:18080/realms/sample"),
+    base_url="http://localhost:8000",
+    audience=os.getenv("KEYCLOAK_AUDIENCE", "http://localhost:8000"),  # Recommended for production
+    required_scopes=["mcp"],
+)
+
 app = FastAPI(title="fastapi-mcp sample API")
-mcp = app.mcp()
+mcp = app.mcp(auth=auth)
 
 
 class ItemCreate(BaseModel):
